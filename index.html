@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ticket Digital - Master Version</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+        
+        body { 
+            background-color: #f8f9fa; 
+            display: flex; 
+            justify-content: center; 
+            padding: 20px 10px; 
+        }
+
+        .ticket-card {
+            background: white;
+            width: 100%;
+            max-width: 390px;
+            border-radius: 30px;
+            padding: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            position: relative;
+        }
+
+        /* Top Bar */
+        .header-info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 25px;
+            font-size: 11px;
+            color: #888;
+        }
+        .header-info span {
+            background: #f1f1f1;
+            padding: 5px 10px;
+            border-radius: 8px;
+            font-weight: 600;
+        }
+
+        /* Match Section */
+        .match-display {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+        .team-col { text-align: center; width: 70px; }
+        .team-col img { width: 55px; height: 55px; object-fit: contain; }
+        .team-col b { display: block; margin-top: 10px; font-size: 15px; font-weight: 900; }
+
+        .time-col { text-align: center; }
+        .time-col small { color: #999; font-size: 10px; font-weight: 500; display: block; }
+        .time-col h1 { 
+            font-size: 25px; 
+            font-weight: 900; 
+            color: #1a1a1a;
+            text-shadow: 0px 4px 8px rgba(0, 0, 0, 0.15); /* Shadow dyal 18:00 */
+            letter-spacing: -1px;
+        }
+
+        /* QR Section - Square Timeline kidour 3la surface */
+        .qr-section-wrapper {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 25px;
+        }
+
+        .nav-arrow {
+            width: 35px; height: 35px; border-radius: 50%;
+            border: 1px solid #eee; display: flex;
+            align-items: center; justify-content: center;
+            color: #ddd; font-size: 18px; font-weight: bold;
+        }
+
+        .qr-active-box {
+            position: relative;
+            width: 210px;
+            height: 210px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* SVG Square Timeline Animation */
+        .square-loader {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+        .square-loader rect {
+            width: 200px;
+            height: 200px;
+            x: 5;
+            y: 5;
+            fill: none;
+            stroke: #1e5a34; /* Green Timeline */
+            stroke-width: 4;
+            stroke-linejoin: round;
+            stroke-dasharray: 800;
+            stroke-dashoffset: 800;
+            animation: squareMove 70s linear infinite;
+        }
+
+        @keyframes squareMove {
+            0% { stroke-dashoffset: 800; }
+            100% { stroke-dashoffset: 0; }
+        }
+
+        .qr-img {
+            width: 170px;
+            height: 170px;
+            object-fit: cover;
+            border-radius: 4px; /* Mreb3a */
+            z-index: 2;
+        }
+
+        .instruction-txt {
+            text-align: center;
+            font-size: 13.5px;
+            font-weight: 800;
+            line-height: 1.4;
+            color: #000;
+            margin-bottom: 25px;
+            padding: 0 10px;
+        }
+
+        /* Details Card (Green) */
+        .details-container {
+            background: #1e5a34;
+            color: white;
+            border-radius: 22px;
+            padding: 22px;
+        } .b {
+            background-color: none;
+        }
+
+        .info-row { display: flex; justify-content: space-between; margin-bottom: 20px; }
+        .info-row div { flex: 1; }
+        .label { font-size: 11px; opacity: 0.8; display: block; margin-bottom: 5px; }
+        .val { font-size: 17px; font-weight: 800; }
+        .val.large { font-size: 22px; }
+
+        .details-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid rgba(255,255,255,0.15);
+            padding-top: 15px;
+        }
+        .clock { font-size: 25px; font-weight: 800; display: flex; align-items: center; }
+        .clock::before { content: "•"; margin-right: 10px; font-size: 30px; }
+        .hznl-tag { background: rgba(255,255,255,0.2); padding: 5px 12px; border-radius: 6px; font-size: 12px; font-weight: 700; }
+
+        /* Transfer Button */
+        .transfer-btn {
+            width: 100%;
+            background: #0b331a;
+            color: white;
+            border: none;
+            padding: 18px;
+            border-radius: 15px;
+            margin-top: 20px;
+            font-size: 16px;
+            font-weight: 800;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .legal-footer { text-align: center; margin-top: 15px; }
+        .legal-footer b { color: #1e5a34; font-size: 14px; display: block; margin-bottom: 3px; }
+        .legal-footer span { color: #999; font-size: 11px; font-weight: 600; }
+
+    </style>
+</head>
+<body>
+
+<div class="ticket-card">
+    <div class="header-info">
+        <span>dimanche 26 avr. 2026</span>
+        <span>Complexe Sportif Mohammed V</span>
+    </div>
+
+    <div class="match-display">
+        <div class="team-col">
+            <img src="rca.jpg " alt="Raja">
+            <b>RAJA</b>
+        </div>
+        <div class="time-col">
+            <small>Aujourd'hui</small>
+            <h1>18:00</h1>
+        </div>
+        <div class="team-col">
+            <img class="b" src="fus_logo.webp" alt="FUS">
+            <b>FUS</b>
+        </div>
+    </div>
+
+    <div class="qr-section-wrapper">
+        <div class="nav-arrow">&lt;</div>
+        <div class="qr-active-box">
+              <svg class="square-loader">
+                <rect rx="10" ry="10"></rect>
+            </svg>
+            <img class="qr-img" src="cc.jpg" alt="QR Code">
+        </div>
+     </div>
+
+    <p class="instruction-txt">Pour votre sécurité, <br> votre QR Code s'affichera quelques heures avant le match.</p>
+
+    <div class="details-container">
+        <div class="info-row">
+            <div><span class="label">Catégorie</span><span class="val">Tribune Est -<br>Nord</span></div>
+            <div style="text-align: center;"><span class="label">Porte</span><span class="val large">20</span></div>
+            <div style="text-align: right;"><span class="label">Zone</span><span class="val large">Zone  7</span></div>
+        </div>
+        <div class="info-row" style="margin-bottom: 10px;">
+            <div><span class="label">Rang</span><span class="val">AF</span></div>
+            <div style="text-align: center;"><span class="label">Siège</span><span class="val">73</span></div>
+            <div></div>
+        </div>
+        <div class="details-footer">
+         </div>
+    </div>
+
+    <button class="transfer-btn">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"></path></svg>
+        Transférer le billet
+    </button>
+
+    <div class="legal-footer">
+        <b>QR Code unique et personnel.</b>
+        <span>Valable pour une seule entrée.</span>
+    </div>
+</div>
+
+</body>
+</html>
